@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Young Impact – Maak het verschil | Voor jongeren & scholen</title>
+    <link rel="canonical" href="https://youngimpact.nl/" />
+    <meta name="description" content="Young Impact helpt jongeren om vandaag impact te maken – op school en in de buurt. Lesprogramma's en challenges voor VO/MBO. Meld je klas aan of start zelf." />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:title" content="Young Impact – Maak het verschil" />
+    <meta property="og:description" content="Start een challenge of meld je klas aan. Jongeren & scholen maken samen impact." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://youngimpact.nl/" />
+    <meta property="og:image" content="/assets/og-hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style>
+      :root{
+        --bg:#0a0f1e; --panel:#0f172a; --text:#e5e7eb; --muted:#94a3b8;
+        --brand:#22d3ee; --brand-strong:#06b6d4; --accent:#f59e0b; --good:#34d399;
+        --ring: rgba(34,211,238,.35); --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.35);
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{margin:0;background:linear-gradient(180deg,var(--bg),#0b1224 60%,#0a0f1e);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial}
+      a{color:var(--brand);text-decoration:none}
+      a:hover{color:#67e8f9}
+      .container{max-width:1200px;margin:0 auto;padding:0 1rem}
+      .grid{display:grid;gap:1rem}
+      .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.1rem;border-radius:14px;border:1px solid rgba(148,163,184,.25);background:#0b1224;color:var(--text);box-shadow:var(--shadow)}
+      .btn.primary{background:linear-gradient(180deg,var(--brand),var(--brand-strong));color:#05252a;border-color:transparent}
+      .btn.accent{background:linear-gradient(180deg,#fed7aa,#f59e0b);color:#3b2200;border-color:transparent}
+      .eyebrow{font-size:.8rem;letter-spacing:.12em;color:#86efac;text-transform:uppercase}
+      header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(8px)}
+      nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+      .brand{display:flex;gap:.6rem;align-items:center}
+      .logo{width:36px;height:36px;border-radius:10px;background:radial-gradient(circle at 30% 30%, #67e8f9, #22d3ee 45%, #0e7490 75%)}
+      .menu{display:flex;gap:.8rem;align-items:center}
+      .menu a{padding:.45rem .7rem;border-radius:10px}
+      .menu a[aria-current="page"], .menu a:hover{background:rgba(148,163,184,.12)}
+      .burger{display:none;background:none;border:0;color:var(--text);font-size:1.25rem}
+      .mobile{display:none}
+
+      .banner{background:linear-gradient(90deg,rgba(34,211,238,.12),rgba(245,158,11,.12));border-bottom:1px dashed rgba(148,163,184,.25)}
+      .banner .container{display:flex;gap:.8rem;align-items:center;justify-content:center;padding:.6rem 1rem;font-weight:600}
+
+      .hero{padding:3.8rem 0 2.2rem}
+      .hero h1{font-size:clamp(1.9rem,2.6vw + 1rem,3.2rem);line-height:1.1;margin:.3rem 0 .8rem}
+      .hero p{color:var(--muted);max-width:65ch}
+      .hero .actions{display:flex;gap:.8rem;margin-top:1.3rem;flex-wrap:wrap}
+      .choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+      .choice .card{border:1px solid rgba(148,163,184,.18);border-radius:var(--radius);padding:1rem;background:linear-gradient(180deg,rgba(2,8,23,.7),rgba(2,6,23,.4))}
+      .choice h3{margin:.2rem 0 .5rem}
+      .choice p{color:var(--muted)}
+
+      .impact{padding:2.6rem 0}
+      .kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:1rem}
+      .kpi{background:#0b1224;border:1px solid rgba(148,163,184,.18);border-radius:var(--radius);padding:1rem;text-align:center}
+      .kpi b{font-size:1.6rem}
+
+      .programs{padding:2.6rem 0}
+      .cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:1rem}
+      .card{background:linear-gradient(180deg,rgba(2,8,23,.7),rgba(2,6,23,.4));border:1px solid rgba(148,163,184,.18);border-radius:var(--radius);padding:1rem}
+      .card h4{margin:.2rem 0 .4rem}
+      .badge{display:inline-block;padding:.2rem .5rem;border-radius:999px;background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.4);font-size:.8rem}
+
+      .stories{padding:2.6rem 0}
+      .carousel{display:flex;gap:1rem;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem}
+      .story{min-width:280px;scroll-snap-align:start;border:1px solid rgba(148,163,184,.18);border-radius:var(--radius);padding:1rem;background:#0b1224}
+
+      .video{padding:2.6rem 0}
+      .video .frame{position:relative;padding-top:56%;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(148,163,184,.18);box-shadow:var(--shadow)}
+      .video iframe, .video video{position:absolute;inset:0;width:100%;height:100%}
+
+      .newsletter{padding:2.6rem 0}
+      form{display:grid;gap:.8rem;max-width:520px}
+      input{width:100%;background:#0b1224;color:var(--text);border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:.85rem .9rem;outline:none;box-shadow:0 0 0 0 var(--ring);transition:.15s}
+      input:focus{box-shadow:0 0 0 6px var(--ring);border-color:var(--brand)}
+      .help{font-size:.9rem;color:var(--muted)}
+
+      footer{padding:2rem 0 4rem;color:var(--muted);border-top:1px dashed rgba(148,163,184,.2);margin-top:2rem}
+
+      /* Responsive */
+      @media (max-width: 860px){
+        .menu{display:none}
+        .burger{display:block}
+        .mobile{display:none}
+        .mobile.open{display:flex;flex-direction:column;gap:.6rem;padding:1rem;background:#0b1224;border:1px solid rgba(148,163,184,.2);border-radius:12px;margin-top:.6rem}
+        .mobile a{padding:.55rem .7rem;border-radius:10px}
+        .mobile a:hover{background:rgba(148,163,184,.08)}
+        .choice{grid-template-columns:1fr}
+      }
+
+      /* Skip link */
+      .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+      .skip:focus{left:1rem;top:1rem;width:auto;height:auto;padding:.6rem .8rem;background:#fff;color:#000;border-radius:8px}
+    </style>
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Young Impact",
+      "url": "https://youngimpact.nl/",
+      "logo": "https://youngimpact.nl/assets/logo.png",
+      "sameAs": [
+        "https://www.instagram.com/youngimpactnl",
+        "https://www.tiktok.com/@youngimpactnl",
+        "https://www.youtube.com/@youngimpactnl"
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Ga naar inhoud</a>
+    <header>
+      <div class="container">
+        <nav aria-label="Hoofdnavigatie">
+          <div class="brand">
+            <div class="logo" aria-hidden="true"></div>
+            <b>Young Impact</b>
+          </div>
+          <div class="menu" role="menubar">
+            <a href="#jongeren" role="menuitem">Jongeren</a>
+            <a href="#scholen" role="menuitem">Scholen</a>
+            <a href="#programma" role="menuitem">Programma's</a>
+            <a href="#verhalen" role="menuitem">Verhalen</a>
+            <a href="#contact" role="menuitem">Contact</a>
+          </div>
+          <button class="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">☰</button>
+        </nav>
+        <div id="mobile-menu" class="mobile" hidden>
+          <a href="#jongeren">Jongeren</a>
+          <a href="#scholen">Scholen</a>
+          <a href="#programma">Programma's</a>
+          <a href="#verhalen">Verhalen</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="banner" role="note">
+        <div class="container">
+          <span class="eyebrow">Nu starten</span>
+          <span>Nieuwe challenge live • Doe mee en maak vandaag impact</span>
+          <a class="btn accent" href="#jongeren">Start nu</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero container" id="home">
+        <p class="eyebrow">Jij maakt het verschil</p>
+        <h1>Maak impact op school en in je buurt</h1>
+        <p>Young Impact helpt jongeren om vandaag iets goeds te doen – met challenges, events en lesprogramma’s voor VO en MBO. Voor docenten is er een kant‑en‑klaar programma dat werkt in de klas.</p>
+        <div class="actions">
+          <a class="btn primary" href="#jongeren">Ik ben jongere</a>
+          <a class="btn" href="#scholen">Ik ben docent/school</a>
+        </div>
+
+        <div class="choice" aria-label="Kies je pad">
+          <div class="card" id="jongeren">
+            <h3>Voor jongeren</h3>
+            <p>Start een challenge, verzamel je vrienden en laat zien wat jij kunt. Korte stappen, groot verschil.</p>
+            <div class="actions">
+              <a class="btn primary" href="#programma">Bekijk challenges</a>
+              <a class="btn" href="#verhalen">Laat je inspireren</a>
+            </div>
+          </div>
+          <div class="card" id="scholen">
+            <h3>Voor scholen & docenten</h3>
+            <p>Lesprogramma’s burgerschap/maatschappijleer met bewezen effect. Start in 1 lesuur, meetbare impact.</p>
+            <div class="actions">
+              <a class="btn primary" href="#contact">Meld je klas aan</a>
+              <a class="btn" href="#programma">Download brochure</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="impact container" aria-labelledby="impact-title">
+        <h2 id="impact-title">Impact in cijfers</h2>
+        <div class="grid kpis">
+          <div class="kpi"><b>500.000+</b><div>Jongeren in actie</div></div>
+          <div class="kpi"><b>1.200+</b><div>Scholen betrokken</div></div>
+          <div class="kpi"><b>95%</b><div>Voelt zich competenter</div></div>
+          <div class="kpi"><b>4.8/5</b><div>Docentenwaardering</div></div>
+        </div>
+      </section>
+
+      <section class="programs container" id="programma" aria-labelledby="program-title">
+        <h2 id="program-title">Challenges & lesprogramma’s</h2>
+        <p class="help">Kies wat bij je past – filter op thema of niveau (VO/MBO).</p>
+        <div class="grid cards">
+          <article class="card">
+            <span class="badge">VO • 1–2 lesuren</span>
+            <h4>Duurzaamheidschallenge</h4>
+            <p>Pak voedselverspilling aan op school. Toolkit + stappenplan.</p>
+            <a class="btn" href="#">Start challenge</a>
+          </article>
+          <article class="card">
+            <span class="badge">MBO • projectweek</span>
+            <h4>Community Impact</h4>
+            <p>Organiseer met je klas een buurtactie. Begeleid format.</p>
+            <a class="btn" href="#">Bekijk stappen</a>
+          </article>
+          <article class="card">
+            <span class="badge">VO/MBO • 1 lesuur</span>
+            <h4>Goed Genoeg</h4>
+            <p>Over prestatiedruk & mentale gezondheid. Lesmaterialen + video.</p>
+            <a class="btn" href="#">Download pakket</a>
+          </article>
+          <article class="card">
+            <span class="badge">VO • 4 weken</span>
+            <h4>Social Impact Sprint</h4>
+            <p>Van probleem naar oplossing met Design Thinking.</p>
+            <a class="btn" href="#">Lees meer</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="stories container" id="verhalen" aria-labelledby="stories-title">
+        <h2 id="stories-title">Verhalen van jongeren</h2>
+        <div class="carousel" aria-label="Verhalen carousel">
+          <article class="story">
+            <h4>Xavi (15) – Plasticvrij kantine</h4>
+            <p>“We hebben binnen 2 weken 300 bekers bespaard.”</p>
+            <a class="btn" href="#">Lees verhaal</a>
+          </article>
+          <article class="story">
+            <h4>Rana (17) – Mentale gezondheid</h4>
+            <p>“Onze klas maakte een podcast over prestatiedruk.”</p>
+            <a class="btn" href="#">Luister</a>
+          </article>
+          <article class="story">
+            <h4>Yasir (16) – Buurtactie</h4>
+            <p>“We organiseerden een repaircafé met 60 bezoekers.”</p>
+            <a class="btn" href="#">Bekijk tips</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="video container" aria-labelledby="video-title">
+        <h2 id="video-title">Zo werkt Young Impact</h2>
+        <div class="frame" role="group" aria-label="Video uitleg">
+          <!-- Vervang door echte YT‑embed of mp4 -->
+          <iframe title="Uitlegvideo" src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </section>
+
+      <section class="newsletter container" aria-labelledby="news-title">
+        <h2 id="news-title">Blijf op de hoogte</h2>
+        <p class="help">Ontvang 1× per maand inspiratie – kies jongeren of docenteneditie.</p>
+        <form id="newsletter-form" novalidate>
+          <label>E‑mail
+            <input type="email" name="email" autocomplete="email" required placeholder="jij@example.com" />
+          </label>
+          <div role="group" aria-label="Kies editie" class="help">
+            <label><input type="radio" name="edition" value="jongeren" checked /> Jongeren</label>
+            <label><input type="radio" name="edition" value="docenten" /> Docenten</label>
+          </div>
+          <button class="btn primary" type="submit">Aanmelden</button>
+          <p id="news-status" role="status" aria-live="polite" class="help"></p>
+        </form>
+      </section>
+
+      <section class="container" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <p class="help">Vragen of je klas aanmelden? We helpen je graag.</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem">
+          <div class="card">
+            <h4>Voor jongeren</h4>
+            <p><a class="btn" href="#">Stuur DM op Instagram</a></p>
+            <p class="help">Snel antwoord, tips en challenges.</p>
+          </div>
+          <div class="card">
+            <h4>Voor scholen</h4>
+            <p><a class="btn" href="#">Plan een belafspraak</a></p>
+            <p class="help">Binnen 15 min duidelijk hoe te starten.</p>
+          </div>
+          <div class="card">
+            <h4>Algemeen</h4>
+            <p><a class="btn" href="#">Mail ons</a></p>
+            <p class="help">We reageren meestal binnen 1 werkdag.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        © <span id="year"></span> Young Impact • Privacy • Cookies • Pers
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const burger = document.querySelector('.burger');
+      const mobile = document.getElementById('mobile-menu');
+      burger?.addEventListener('click', () => {
+        const open = mobile.classList.toggle('open');
+        mobile.hidden = !open; burger.setAttribute('aria-expanded', String(open));
+      });
+
+      // Newsletter demo
+      const form = document.getElementById('newsletter-form');
+      const statusEl = document.getElementById('news-status');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        if(!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){
+          statusEl.textContent = 'Vul een geldig e‑mailadres in.';return;
+        }
+        statusEl.textContent = 'Dank je! Je ontvangt binnenkort onze '+ (data.edition||'jongeren') + ' editie.';
+        form.reset();
+      });
+
+      // Dynamic year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
